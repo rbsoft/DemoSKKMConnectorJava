@@ -1,14 +1,14 @@
 # Демо приложение коннектора для Сервера ККМ (Java)
 
 Настольное приложение (Swing), которое показывает возможности библиотеки
-[`skkm-connector`](https://github.com/kaw3var/SKKMConnectorJava) вживую:
+[`RBSoftSkkm`](https://github.com/kaw3var/SKKMConnectorJava) вживую:
 для каждого метода коннектора есть готовый пример - его **исходный код** видно на
 экране, а **ответ сервера** приходит после нажатия «Выполнить».
 
 По сути это интерактивный справочник: слева - дерево примеров по группам API,
 справа - что именно отправляем в коннектор и что получаем от Сервера ККМ.
 
-![Демо приложение SKKMConnector](images/demo-app.png)
+![Демо приложение RBSoftSkkm](images/demo-app.png)
 
 ---
 
@@ -43,20 +43,20 @@
 - **JDK 21** и **Maven 3.9+**.
 - **Запущенный Сервер ККМ** — адрес и порт службы печати (по умолчанию
   `localhost:4398`); для примеров подойдёт эмулятор ККТ.
-- **Библиотека `skkm-connector`** — демо берёт её из локального репозитория Maven
+- **Библиотека `RBSoftSkkm`** – демо берёт её из локального репозитория Maven
   (см. [Запуск](#запуск)).
 
 ---
 
 ## Запуск
 
-Приложение ссылается на артефакт `ru.rbsoft:skkm-connector` **1.0.0** и ищет его в
+Приложение ссылается на артефакт `ru.rbsoft:RBSoftSkkm` **1.0.0** и ищет его в
 локальном репозитории Maven (`~/.m2/repository`):
 
 ```xml
 <dependency>
     <groupId>ru.rbsoft</groupId>
-    <artifactId>skkm-connector</artifactId>
+    <artifactId>RBSoftSkkm</artifactId>
     <version>1.0.0</version>
 </dependency>
 ```
@@ -74,7 +74,7 @@ mvn clean install
 ```powershell
 cd Demo-SKKMConnectorJava
 mvn clean package
-java -jar target/skkm-demo-1.0.0-jar-with-dependencies.jar
+java -jar target/RBSoftSkkm-Demo-1.0.0-jar-with-dependencies.jar
 ```
 
 Либо откройте папку демо в IntelliJ IDEA и запустите класс `rbsoftskkm.Program`.

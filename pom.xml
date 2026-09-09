@@ -5,10 +5,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ru.rbsoft</groupId>
-    <artifactId>skkm-demo</artifactId>
+    <artifactId>RBSoftSkkm-Demo</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>Демо SkkmConnector</name>
+    <name>RBSoftSkkmDemo</name>
+    <description>Демо приложение коннектора RBSoftSkkm для Сервера ККМ 4.0</description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -16,7 +17,6 @@
     </properties>
 
     <dependencies>
-        <!-- Библиотека-коннектор: mvn install в проекте skkm-connector -->
         <dependency>
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf</artifactId>
@@ -24,7 +24,7 @@
         </dependency>
         <dependency>
             <groupId>ru.rbsoft</groupId>
-            <artifactId>skkm-connector</artifactId>
+            <artifactId>RBSoftSkkm</artifactId>
             <version>1.0.0</version>
         </dependency>
     </dependencies>
