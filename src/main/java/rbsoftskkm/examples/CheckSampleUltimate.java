@@ -6,7 +6,7 @@ import rbsoftskkm.dto.enums.*;
 import rbsoftskkm.dto.positions.*;
 import java.math.BigDecimal;
 
-public class checkSampleUltimate extends Sample {
+public class CheckSampleUltimate extends Sample {
 
     public static final String GroupPath = "Работа с ККМ|Печать чеков|Примеры чеков";
     public static final String Title = "Комплексный чек: все объекты, НДС, агент, маркировка";
