@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ru.rbsoft</groupId>
-    <artifactId>RBSoftSkkm-Demo</artifactId>
+    <artifactId>SkkmMavenSample</artifactId>
     <version>1.34.42</version>
     <packaging>jar</packaging>
     <name>Демо SkkmConnector</name>
@@ -39,17 +39,16 @@
         </dependency>
         <dependency>
             <groupId>ru.rbsoft</groupId>
-            <artifactId>RBSoftSkkm</artifactId>
+            <artifactId>SkkmConnector</artifactId>
             <version>1.34.42</version>
         </dependency>
     </dependencies>
 
     <build>
+        <!-- Исходники лежат прямо в папке проекта: Program, App, MainWindow, Connector, Ui, Examples -->
+        <sourceDirectory>${project.basedir}</sourceDirectory>
         <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-            </resource>
-            <!-- Иконка и справка (PDF); картинки README в jar не нужны -->
+            <!-- Иконка, справка (PDF) и описание методов коннектора; картинки README в jar не нужны -->
             <resource>
                 <directory>Assets</directory>
                 <targetPath>Assets</targetPath>
@@ -59,13 +58,26 @@
             </resource>
             <!-- Исходники примеров кладём в jar: демо показывает их код на экране -->
             <resource>
-                <directory>src/main/java</directory>
+                <directory>Examples</directory>
+                <targetPath>Examples</targetPath>
                 <includes>
-                    <include>rbsoftskkm/examples/**/*.java</include>
+                    <include>**/*.java</include>
                 </includes>
             </resource>
         </resources>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <includes>
+                        <include>*.java</include>
+                        <include>Ui/**/*.java</include>
+                        <include>Examples/**/*.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
@@ -76,7 +88,7 @@
                     </descriptorRefs>
                     <archive>
                         <manifest>
-                            <mainClass>rbsoftskkm.Program</mainClass>
+                            <mainClass>Program</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -93,7 +105,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>rbsoftskkm.Program</mainClass>
+                    <mainClass>Program</mainClass>
                 </configuration>
             </plugin>
         </plugins>

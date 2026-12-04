@@ -1,0 +1,3881 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly><name>SkkmConnector</name></assembly>
+    <members>
+        <member name="F:Core.SkkmConnector.Address">
+            <summary>
+            Адрес сервера ККМ в виде хост:порт (например, "localhost:4398").
+            Порт можно опустить — тогда используется 4398. Можно менять между запросами.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Token">
+            <summary>
+            Токен авторизации (заголовок api_key). Можно менять между запросами.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.TerminalId">
+            <summary>
+            Идентификатор терминала.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceName">
+            <summary>
+            Имя устройства.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Pool">
+            <summary>
+            Имя пула устройств.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CashierName">
+            <summary>
+            Имя (ФИО) кассира. Сохраняется между запросами: Clear и NewCheck его не сбрасывают.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CashierVatin">
+            <summary>
+            ИНН кассира (при наличии). Сохраняется между запросами: Clear и NewCheck его не сбрасывают.
+            </summary>
+        </member>
+        <member name="T:Core.SkkmConnectorBase">
+            <summary>
+            Коннектор Сервера ККМ. Один экземпляр — одна сессия.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.Cancel()">
+            <summary>
+            Отменяет текущий HTTP-запрос к серверу ККМ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.Dispose()">
+            <summary>
+            Освобождает HTTP-соединение с сервером ККМ. После этого экземпляр использовать нельзя.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.close()">
+            <summary>
+            То же, что Dispose: для try-with-resources.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.Ping()">
+            <summary>
+            Проверка доступности сервера ККМ. Не требует передачи ключа доступа (api_key).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetVersion()">
+            <summary>
+            Версия сервера ККМ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetDeviceList()">
+            <summary>
+            Получение списка зарегистрированных ККТ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetDeviceListByPool()">
+            <summary>
+            Список касс в пуле (сервер возвращает имена касс).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetKktInfo()">
+            <summary>
+            Получение подробной информации об устройстве ККТ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetStatus()">
+            <summary>
+            Получение расширенного статуса ККТ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetShiftStatus()">
+            <summary>
+            Получение краткого статуса смены и очереди ОФД.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetLineLength()">
+            <summary>
+            Получение максимальной ширины строки чека устройства.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetTotals()">
+            <summary>
+            Получение счётчиков за смену.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetOverall()">
+            <summary>
+            Получение необнуляемых (накопительных) счётчиков ККТ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.OpenShift()">
+            <summary>
+            Открытие кассовой смены.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.OpenShiftAsync()">
+            <summary>
+            Асинхронное открытие смены.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.CloseShift()">
+            <summary>
+            Закрытие кассовой смены (Z-отчёт).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.CloseShiftAsync()">
+            <summary>
+            Асинхронное закрытие смены.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.ReportX()">
+            <summary>
+            Формирование X-отчёта (без закрытия смены).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.ReportXAsync()">
+            <summary>
+            Асинхронный X-отчёт.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.ReportSettlement()">
+            <summary>
+            Формирование отчёта о текущем состоянии расчётов.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.ReportSettlementAsync()">
+            <summary>
+            Асинхронный отчёт о состоянии расчётов.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetOpenShiftResult()">
+            <summary>
+            Возвращает результат открытия смены по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCloseShiftResult()">
+            <summary>
+            Возвращает Z-отчёт по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetReportXResult()">
+            <summary>
+            Возвращает X-отчёт по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetReportSettlementResult()">
+            <summary>
+            Возвращает отчёт о состоянии расчётов по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetOpenShiftList()">
+            <summary>
+            Список открытий смен. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCloseShiftList()">
+            <summary>
+            Список Z-отчётов. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetReportXList()">
+            <summary>
+            Список X-отчётов. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetReportSettlementList()">
+            <summary>
+            Список отчётов о состоянии расчётов. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheck()">
+            <summary>
+            Печать кассового чека.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheckAsync()">
+            <summary>
+            Асинхронно поставить фискальный чек в очередь печати.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCheck()">
+            <summary>
+            Возвращает результат операции по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCheckList()">
+            <summary>
+            Список чеков. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetFiscalSign()">
+            <summary>
+            Получение фискального признака (ФП) по номеру фискального документа (ФД).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheckCopy()">
+            <summary>
+            Печать копии чека по идентификатору документа.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheckCopyLast()">
+            <summary>
+            Печать копии последнего чека.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheckCorrection120()">
+            <summary>
+            Печать чека коррекции для ФФД 1.2.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheckCorrection120Async()">
+            <summary>
+            Асинхронно печатает чек коррекции для ФФД 1.2.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheckCorrection105()">
+            <summary>
+            Печать чека коррекции для ФФД 1.0.5.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintCheckCorrection105Async()">
+            <summary>
+            Асинхронно ставит печать чека коррекции для ФФД 1.0.5.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCorrection120()">
+            <summary>
+            Возвращает чек коррекции ФФД 1.2 по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCorrection120List()">
+            <summary>
+            Список чеков коррекции ФФД 1.2. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCorrection105()">
+            <summary>
+            Возвращает чек коррекции ФФД 1.0.5 по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCorrection105List()">
+            <summary>
+            Список чеков коррекции ФФД 1.0.5. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.CashIn()">
+            <summary>
+            Регистрация операции внесения наличных в денежный ящик.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.CashInAsync()">
+            <summary>
+            Асинхронное внесение наличных.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.CashOut()">
+            <summary>
+            Регистрация операции выемки наличных из денежного ящика.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.CashOutAsync()">
+            <summary>
+            Асинхронная выемка наличных.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCashIn()">
+            <summary>
+            Возвращает результат операции внесения наличных по идентификатору операции (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCashInList()">
+            <summary>
+            Список внесений. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCashOut()">
+            <summary>
+            Возвращает результат операции выемки наличных по идентификатору операции (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCashOutList()">
+            <summary>
+            Список выемок. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.OpenCashdrawer()">
+            <summary>
+            Открытие денежного ящика.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetCash()">
+            <summary>
+            Получение остатка наличных в денежном ящике.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintSlip()">
+            <summary>
+            Печать нефискального документа.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.PrintSlipAsync()">
+            <summary>
+            Асинхронно поставить нефискальный документ в очередь печати.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetSlip()">
+            <summary>
+            Получение слипа по идентификатору документа.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetSlipList()">
+            <summary>
+            Список слипов. Обязателен DeviceName; FromDate/ToDate/ShiftNumber/IsProcessed — по желанию.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.OpenSessionRegistrationKM()">
+            <summary>
+            Открытие сессии регистрации (проверки) кодов маркировки на ККТ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.CloseSessionRegistrationKM()">
+            <summary>
+            Закрытие сессии регистрации (проверки) кодов маркировки на ККТ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.RequestKM()">
+            <summary>
+            Локальная проверка кода маркировки на ККТ (ФФД 1.2). Код запроса (Guid) каждый раз новый.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetProcessingKMResult()">
+            <summary>
+            Получение результата проверки кода маркировки в ОИСМ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.ConfirmKM()">
+            <summary>
+            Подтверждение, будет ли ранее проверенный код маркировки фактически включён в документ реализации.
+            Действительно только в рамках открытой сессии регистрации.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.VerifyMarking()">
+            <summary>
+            Проверка кода маркировки через внешний сервис.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.VerifyMarkingTsPiot()">
+            <summary>
+            Проверка кода маркировки через ТС ПИоТ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.VerifyMarkingLmcz()">
+            <summary>
+            Проверка кода маркировки через ЛМ ЧЗ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetTaskStatus()">
+            <summary>
+            Возвращает статус выполнения задания по идентификатору документа (docId).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.GetQueueTask()">
+            <summary>
+            Состояние задания в очереди. В ReportValues девять строк статуса, не весь JSON задания.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FromDate">
+            <summary>
+            Начало периода отбора. Не задано (DateTimeMinValue или null) — параметр from в список не уходит.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ToDate">
+            <summary>
+            Конец периода отбора. Не задано (DateTimeMinValue или null) — параметр to в список не уходит.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CashAmount">
+            <summary>
+            Сумма внесения/выемки. Вход и выход: после CashIn, CashOut, GetCashIn, GetCashOut —
+            фактическая сумма операции из ответа (поле Sum), после GetOverall — наличные в денежном ящике.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Text">
+            <summary>
+            Текст нефискального документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.PaymentType">
+            <summary>
+            Тип чека / задания. Сохраняется между чеками: Clear и NewCheck его не сбрасывают.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.TaxVariant">
+            <summary>
+            Система налогообложения. Сохраняется между чеками: Clear и NewCheck его не сбрасывают.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.TimeZone">
+            <summary>
+            Часовая зона.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsElectronically">
+            <summary>
+            Чек только в электронном виде (без печати на бумаге).
+            true — не печатать; для обычной печати оставляйте false.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.TextBefore">
+            <summary>
+            Текст для печати перед товарной частью
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.TextAfter">
+            <summary>
+            Текст для печати после товарной части чека
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SaleLocation">
+            <summary>
+            Место проведения расчётов
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SaleAddress">
+            <summary>
+            Адрес проведения расчётов
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SenderEmail">
+            <summary>
+            Адрес электронной почты отправителя чека
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsOperationOnline">
+            <summary>
+            Признак применения ККТ при осуществлении расчета в безналичном порядке в сети «Интернет»
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.AdditionalAttribute">
+            <summary>
+            Дополнительный реквизит чека (БСО), тег 1192
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IndustryAttributeIdentifierFoiv">
+            <summary>
+            Идентификатор ФОИВ отраслевого реквизита чека.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IndustryAttributeDocumentDate">
+            <summary>
+            Дата документа-основания отраслевого реквизита чека.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IndustryAttributeDocumentNumber">
+            <summary>
+            Номер документа-основания отраслевого реквизита чека.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IndustryAttributeAttributeValue">
+            <summary>
+            Значение отраслевого реквизита чека.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.UserAttributeName">
+            <summary>
+            Наименование дополнительного реквизита пользователя.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.UserAttributeValue">
+            <summary>
+            Значение дополнительного реквизита пользователя.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.OperationalAttributeDateTime">
+            <summary>
+            Дата и время операции операционного реквизита чека.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.OperationalAttributeOperationID">
+            <summary>
+            Идентификатор операции операционного реквизита чека.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.OperationalAttributeOperationData">
+            <summary>
+            Данные операции операционного реквизита чека.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.AddElectronicPaymentInfo()">
+            <summary>
+            Добавляет сведения о безналичной оплате в чек; для нескольких оплат вызывается несколько раз.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.AgentSign">
+            <summary>
+            Признак агента
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.PayingAgentOperation">
+            <summary>
+            Операция платёжного агента.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.PayingAgentPhone">
+            <summary>
+            Телефон(ы) платёжного агента.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ReceivePaymentsOperatorPhone">
+            <summary>
+            Телефон(ы) оператора по приёму платежей.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MoneyTransferOperatorPhone">
+            <summary>
+            Телефон(ы) оператора перевода.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MoneyTransferOperatorName">
+            <summary>
+            Наименование оператора перевода.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MoneyTransferOperatorAddress">
+            <summary>
+            Адрес оператора перевода.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MoneyTransferOperatorVatin">
+            <summary>
+            ИНН оператора перевода.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.VendorDataName">
+            <summary>
+            Наименование поставщика.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.VendorDataPhones">
+            <summary>
+            Телефон(ы) поставщика.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.VendorDataVatin">
+            <summary>
+            ИНН поставщика.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerInfo">
+            <summary>
+            Наименование организации или фамилия, имя, отчество (при наличии)
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerVatin">
+            <summary>
+            ИНН покупателя
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerEmail">
+            <summary>
+            Электронная почта покупателя
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerPhone">
+            <summary>
+            Номер телефона покупателя
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerDateOfBirth">
+            <summary>
+            Дата рождения покупателя (клиента) в формате "DD.MM.YYYY"
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerCitizenship">
+            <summary>
+            Числовой код страны, гражданином которой является покупатель (клиент).
+            Код страны указывается в соответствии с Общероссийским классификатором стран мира ОКСМ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerDocumentTypeCode">
+            <summary>
+            Числовой код вида документа, удостоверяющего личность (ФФД, Таблица 116)
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerDocumentData">
+            <summary>
+            Данные документа, удостоверяющего личность
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CustomerAddress">
+            <summary>
+            Адрес покупателя (клиента)
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Cash">
+            <summary>
+            Сумма наличной оплаты.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ElectronicPayment">
+            <summary>
+            Сумма безналичными средствами.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.AdvancePayment">
+            <summary>
+            Сумма предоплатой (зачётом аванса).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Credit">
+            <summary>
+            Сумма постоплатой (в кредит).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CashProvision">
+            <summary>
+            Сумма встречным предоставлением.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Positions">
+            <summary>
+            Строки документа. Фискальную строку добавляет AddPosition,
+            текст — AddText, картинку — AddPicture,
+            штрихкод — AddBarcode, линию — AddSeparatorLine.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.AddPosition()">
+            <summary>
+            Добавление фискальной строки (товара, услуги) в чек.
+            Обязательны наименование, количество, цена со скидкой, сумма со скидкой, ставка НДС,
+            признак предмета расчёта и признак способа расчёта. Мера количества необязательна.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.AddText()">
+            <summary>
+            Добавление текстовой строки в документ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.AddPicture()">
+            <summary>
+            Добавление картинки в документ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.AddSeparatorLine()">
+            <summary>
+            Добавление разделительной линии в документ.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.AddBarcode()">
+            <summary>
+            Добавление штрихкода в документ. Значение — текстом или в Base64: Base64 коннектор определяет сам.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CorrectionDataType">
+            <summary>
+            Тип коррекции. Не задан — не передаётся.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CorrectionDataDescription">
+            <summary>
+            Описание коррекции.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CorrectionDataDate">
+            <summary>
+            Дата совершения корректируемого расчёта. Не задана — не передаётся.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CorrectionDataNumber">
+            <summary>
+            Номер предписания налогового органа (для типа коррекции «По предписанию»).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTaxNone">
+            <summary>
+            Сумма расчёта без НДС (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax0">
+            <summary>
+            Сумма НДС 0% (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax5">
+            <summary>
+            Сумма НДС 5% (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax7">
+            <summary>
+            Сумма НДС 7% (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax10">
+            <summary>
+            Сумма НДС 10% (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax18">
+            <summary>
+            Сумма НДС 18% (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax20">
+            <summary>
+            Сумма НДС 20% (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax22">
+            <summary>
+            Сумма НДС 22% (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax110">
+            <summary>
+            Сумма НДС по расчётной ставке 10/110 (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax118">
+            <summary>
+            Сумма НДС по расчётной ставке 18/118 (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax120">
+            <summary>
+            Сумма НДС по расчётной ставке 20/120 (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax122">
+            <summary>
+            Сумма НДС по расчётной ставке 22/122 (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax105">
+            <summary>
+            Сумма НДС по расчётной ставке 5/105 (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SumTax107">
+            <summary>
+            Сумма НДС по расчётной ставке 7/107 (коррекция 1.05).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingCode">
+            <summary>
+            Код маркировки в кодировке Base64
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.PlannedStatus">
+            <summary>
+            Планируемый статус товара.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Quantity">
+            <summary>
+            Количество товара
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MeasureOfQuantity">
+            <summary>
+            Мера количества предмета расчёта.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FractionalQuantityNumerator">
+            <summary>
+            Числитель дробного количества товара
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FractionalQuantityDenominator">
+            <summary>
+            Знаменатель дробного количества товара.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.NotSendToServer">
+            <summary>
+            Не отправлять результат проверки на сервер ОИСМ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.WaitForResult">
+            <summary>
+            Признак ожидания ответа ОИСМ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Guid">
+            <summary>
+            Уникальный код запроса КМ
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ConfirmationType">
+            <summary>
+            Признак подтверждения кода маркировки.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Codes">
+            <summary>
+            Коды маркировки для проверки — одной строкой через запятую:
+            Codes = "код1,код2".
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.Clear()">
+            <summary>
+            Очищает данные чека.
+            Тип чека, СНО, кассира, данные маркировки и прочие результаты прошлого вызова не сбрасывает.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.NewCheck()">
+            <summary>
+            Очищает предыдущий чек и задаёт тип операции, систему налогообложения и, если переданы, кассира.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DateTimeMinValue">
+            <summary>
+            Пустая дата: 01.01.0001 00:00:00.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ErrorCode">
+            <summary>
+            Код ошибки сервера. 0 — нет ошибки.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ErrorDescription">
+            <summary>
+            Текст ошибки сервера.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ReportValues">
+            <summary>
+            Таблица «ключ — значение — описание»: поле Result ответа, развёрнутое в строки.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Counter">
+            <summary>
+            Счётчики по типам операций
+            после GetTotals и отчётов о смене — за смену, после GetOverall — необнуляемые.
+            Строка есть только для операции, которую прислал сервер.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceList">
+            <summary>
+            Список ККТ — GetDeviceList, GetDeviceListByPool.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.KktLicenses">
+            <summary>
+            Лицензии ККТ — ReadDevice.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.getDocId()">
+            <summary>
+            Идентификатор документа (docId). В ответе — id созданного документа. На входе — id для запросов
+            по документу, а в PrintCheckCorrection105 — id для повторной печати (передаётся,
+            только если задан явно, а не остался от прошлого ответа).
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.setDocId()">
+            <summary>
+            См. getDocId.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FiscalSign">
+            <summary>
+            Фискальный признак документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FiscalDatetime">
+            <summary>
+            Дата и время документа по часам ФН.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ShiftNumber">
+            <summary>
+            Номер смены.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ShiftState">
+            <summary>
+            Состояние смены.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CheckNumber">
+            <summary>
+            Номер фискального документа (ФД).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.LastCheckNumber">
+            <summary>
+            Номер последнего фискального документа (из выходных параметров смены и отчётов).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CheckNumberInShift">
+            <summary>
+            Номер чека за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.NumberOfChecks">
+            <summary>
+            Количество кассовых чеков за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.NumberOfDocuments">
+            <summary>
+            Количество документов за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DocumentsCounter">
+            <summary>
+            Количество чеков и чеков коррекции со всеми признаками расчётов (выходные параметры документа смены).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ShiftClosingCheckNumber">
+            <summary>
+            Номер чека закрытия смены.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CashBalance">
+            <summary>
+            Остаток наличных в денежном ящике.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.NonZeroSum">
+            <summary>
+            Необнуляемая сумма продаж — GetOverall.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ShiftIncomeSum">
+            <summary>
+            Сумма внесений за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ShiftIncomeCount">
+            <summary>
+            Количество внесений за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ShiftOutcomeSum">
+            <summary>
+            Сумма выемок за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ShiftOutcomeCount">
+            <summary>
+            Количество выемок за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DrawerNumber">
+            <summary>
+            Номер денежного ящика.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsProcessed">
+            <summary>
+            Признак обработки. Вход списков: null — параметр isProcessed не уходит,
+            true / false — фильтр. Выход документа: признак успешной обработки из ответа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnFFDVersion">
+            <summary>
+            Версия ФФД документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.TaskType">
+            <summary>
+            Тип документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.PoolId">
+            <summary>
+            Пул документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ResultCode">
+            <summary>
+            Код результата обработки документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ResultDescription">
+            <summary>
+            Описание результата обработки документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.SentToPrint">
+            <summary>
+            Статус отправки задания на печать.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.NumberInQueue">
+            <summary>
+            Позиция задания в очереди.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.QueueSize">
+            <summary>
+            Размер очереди.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DateTime">
+            <summary>
+            Дата и время: постановки задания в обработку (GetTaskStatus) или формирования документа
+            (выходные параметры смены и отчётов — открытие и закрытие смены, X-отчёт, отчёт о расчётах).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnSerialNumber">
+            <summary>
+            Номер ФН.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.RnNumber">
+            <summary>
+            Регистрационный номер ККТ (РНМ).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnFnsUrl">
+            <summary>
+            Адрес сайта ФНС.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnValidityDate">
+            <summary>
+            Срок действия ФН.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ResourcesFn">
+            <summary>
+            Остаток ресурса ФН в днях.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.OrganizationInfo">
+            <summary>
+            Название организации.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnVatin">
+            <summary>
+            ИНН организации.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnOfdName">
+            <summary>
+            Наименование ОФД.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnOfdVatin">
+            <summary>
+            ИНН ОФД.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnSaleAddress">
+            <summary>
+            Адрес расчётов.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnSaleLocation">
+            <summary>
+            Место расчётов.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnWarningsIsCriticalError">
+            <summary>
+            Критическая ошибка ФН.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnWarningsIsMemoryOverflow">
+            <summary>
+            Память ФН переполнена.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnWarningsIsNeedReplacement">
+            <summary>
+            Требуется срочная замена ФН.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnWarningsIsOfdTimeout">
+            <summary>
+            Превышено время ожидания ответа от ОФД.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FnWarningsIsResourceExhausted">
+            <summary>
+            Исчерпан ресурс ФН.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.BacklogDocumentsCounter">
+            <summary>
+            Количество непереданных в ОФД документов.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.BacklogDocumentFirstNumber">
+            <summary>
+            Номер первого непереданного документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.BacklogDocumentFirstDateTime">
+            <summary>
+            Дата и время первого непереданного документа.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsFnPresent">
+            <summary>
+            ФН присутствует.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsFnError">
+            <summary>
+            ФН в состоянии ошибки.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsIsmDisconnected">
+            <summary>
+            Информационная система маркировки недоступна.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsOfdDisconnected">
+            <summary>
+            Оператор фискальных данных недоступен.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsShiftOpened">
+            <summary>
+            Смена открыта.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsShiftExpired">
+            <summary>
+            Смена истекла.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsDrawerOpened">
+            <summary>
+            Денежный ящик открыт.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsCheckPaperPresent">
+            <summary>
+            Наличие чековой ленты.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsControlPaperPresent">
+            <summary>
+            Наличие контрольной ленты.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.TotalSum">
+            <summary>
+            Сумма выручки за смену.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.OpenShiftDate">
+            <summary>
+            Время открытия смены.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ServerTime">
+            <summary>
+            Время на Сервере ККМ: время получения статуса (GetStatus) или документа (печать, отчёты, получение документа).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceTime">
+            <summary>
+            Время в часах ККТ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ErrorCodeDescription">
+            <summary>
+            Описание ошибки устройства по данным драйвера.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.LicenseStatus">
+            <summary>
+            Статус лицензии Сервера ККМ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceModel">
+            <summary>
+            Модель ККТ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceSerialNumber">
+            <summary>
+            Заводской номер ККТ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceFirmwareVersion">
+            <summary>
+            Версия прошивки ККТ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceConfigurationVersion">
+            <summary>
+            Версия конфигурации прошивки ККТ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceFfdVersion">
+            <summary>
+            Версия ФФД.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceFnFfdVersion">
+            <summary>
+            Версия ФФД ФН.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceClass">
+            <summary>
+            Тип устройства.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceTimeZone">
+            <summary>
+            Часовая зона ККТ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceIsFiscal">
+            <summary>
+            Фискальный режим ККТ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceLineLength">
+            <summary>
+            Ширина строки чека в символах.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DeviceLineLengthPixels">
+            <summary>
+            Ширина печатной области в пикселях.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DriverType">
+            <summary>
+            Тип драйвера.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DriverVersion">
+            <summary>
+            Версия драйвера.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.DriverVendor">
+            <summary>
+            Производитель драйвера.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ServerVersion">
+            <summary>
+            Версия Сервера ККМ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Product">
+            <summary>
+            Наименование продукта Сервера ККМ.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsmConnected">
+            <summary>
+            Связь с ОИСМ есть на момент запроса.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.FormatChecking">
+            <summary>
+            Формат кода маркировки корректен.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.Checking">
+            <summary>
+            Код маркировки проверен фискальным накопителем.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CheckingResult">
+            <summary>
+            Результат проверки кода маркировки фискальным накопителем положительный.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.KmResult">
+            <summary>
+            Итог проверки кода маркировки в ОИСМ (поле Result).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.StatusInfo">
+            <summary>
+            Статус информации о коде маркировки (тег 2109).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.HandleCode">
+            <summary>
+            Код обработки запроса (тег 2105).
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.RequestStatus">
+            <summary>
+            Статус получения результата от ОИСМ: 0 — получен, 1 — ещё нет, 2 — не может быть получен.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.CodeMarkInfo">
+            <summary>
+            Результат совместной онлайн-проверки одного кода.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingAnswerCode">
+            <summary>
+            Код результата обращения к сервису проверки кодов.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingDescription">
+            <summary>
+            Описание результата проверки кодов.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ReqId">
+            <summary>
+            Идентификатор запроса в сервисе проверки.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.ReqTimestamp">
+            <summary>
+            Время проверки, Unix-время в миллисекундах.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingModuleStatus">
+            <summary>
+            Статус локального модуля.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.RequiresDownload">
+            <summary>
+            Нужно скачать или обновить локальную базу модуля.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingLastUpdate">
+            <summary>
+            Время последнего обновления локальной базы. 0 — нет данных.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingLastSync">
+            <summary>
+            Время последней синхронизации с ГИС МТ. 0 — нет данных.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.IsCheckedOffline">
+            <summary>
+            Проверка выполнена офлайн через локальный модуль.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingModuleVersion">
+            <summary>
+            Версия локального модуля.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingModuleId">
+            <summary>
+            Идентификатор экземпляра локального модуля.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingServiceUrl">
+            <summary>
+            Адрес локального модуля, к которому было обращение.
+            </summary>
+        </member>
+        <member name="F:Core.SkkmConnector.MarkingCodes">
+            <summary>
+            Результаты проверки по каждому коду.
+            </summary>
+        </member>
+        <member name="M:Core.SkkmConnector.LastKeyPart()">
+            <summary>
+            Последняя часть ключа ReportValues: у «DeviceInfo Model» — «Model».
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.SkkmConnectorTransport">
+            <summary>
+            Признак агента (тег 1222 ФФД):
+            <para>
+            BankPaymentAgent - Банковский платежный агент
+            </para>
+            <para>
+            BankPaymentSubagent - Банковский платежный субагент
+            </para>
+            <para>
+            PaymentAgent - Платежный агент
+            </para>
+            <para>
+            PaymentSubagent - Платёжный субагент
+            </para>
+            <para>
+            Attorney - Поверенный
+            </para>
+            <para>
+            Commissioner - Комиссионер
+            </para>
+            <para>
+            Agent - Агент (иной тип).
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.AgentType.BankPaymentAgent">
+            <summary>
+            Банковский платёжный агент.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.AgentType.BankPaymentSubagent">
+            <summary>
+            Банковский платёжный субагент.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.AgentType.PaymentAgent">
+            <summary>
+            Платёжный агент.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.AgentType.PaymentSubagent">
+            <summary>
+            Платёжный субагент.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.AgentType.Attorney">
+            <summary>
+            Поверенный.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.AgentType.Commissioner">
+            <summary>
+            Комиссионер.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.AgentType.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.AgentType.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.AgentType">
+            <summary>
+            Тип штрихкода для печати в документе.
+            <para>
+            QR - QR-код
+            </para>
+            <para>
+            EAN13 - EAN-13
+            </para>
+            <para>
+            EAN8 - EAN-8
+            </para>
+            <para>
+            EAN13 - EAN-13
+            </para>
+            <para>
+            CODE39 - Code 39
+            </para>
+            <para>
+            CODE93 - Code 93
+            </para>
+            <para>
+            CODE128 - Code 128
+            </para>
+            <para>
+            UPCA - UPC-A
+            </para>
+            <para>
+            UPCE - UPC-E
+            </para>
+            <para>
+            ITF - Interleaved 2 of 5
+            </para>
+            <para>
+            CODABAR - Codabar
+            </para>
+            <para>
+            PDF417 - PDF417
+            </para>
+            <para>
+            CODE32 - Code 32
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.QR">
+            <summary>
+            QR-код
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.EAN13">
+            <summary>
+            EAN-13
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.EAN8">
+            <summary>
+            EAN-8
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.CODE39">
+            <summary>
+            Code 39
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.CODE93">
+            <summary>
+            Code 93
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.CODE128">
+            <summary>
+            Code 128
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.UPCA">
+            <summary>
+            UPC-A
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.UPCE">
+            <summary>
+            UPC-E
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.ITF">
+            <summary>
+            Interleaved 2 of 5
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.CODABAR">
+            <summary>
+            Codabar
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.BarcodeType.PDF417">
+            <summary>
+            PDF417
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.BarcodeType.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.BarcodeType.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.BarcodeType">
+            <summary>
+            Часовая зона места расчёта (тег 1011 ФФД):
+            <para>
+            Auto - Авто (из настроек ККТ)
+            </para>
+            <para>
+            MskMinus1 - 1-я часовая зона (МСК−1, UTC+2)
+            </para>
+            <para>
+            Msk - 2-я часовая зона (МСК, UTC+3)
+            </para>
+            <para>
+            MskPlus1 - 3-я часовая зона (МСК+1, UTC+4)
+            </para>
+            <para>
+            MskPlus2 - 4-я часовая зона (МСК+2, UTC+5)
+            </para>
+            <para>
+            MskPlus3 - 5-я часовая зона (МСК+3, UTC+6)
+            </para>
+            <para>
+            MskPlus4 - 6-я часовая зона (МСК+4, UTC+7)
+            </para>
+            <para>
+            MskPlus5 - 7-я часовая зона (МСК+5, UTC+8).
+            </para>
+            <para>
+            MskPlus6 - 8-я часовая зона (МСК+6, UTC+9)
+            </para>
+            <para>
+            MskPlus7 -  9-я часовая зона (МСК+7, UTC+10)
+            </para>
+            <para>
+            MskPlus8 - 10-я часовая зона (МСК+8, UTC+11)
+            </para>
+            <para>
+            MskPlus9 - 11-я часовая зона (МСК+9, UTC+12)
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.Auto">
+            <summary>
+            Авто (из настроек ККТ).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskMinus1">
+            <summary>
+            1-я часовая зона (МСК−1, UTC+2).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.Msk">
+            <summary>
+            2-я часовая зона (МСК, UTC+3).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus1">
+            <summary>
+            3-я часовая зона (МСК+1, UTC+4).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus2">
+            <summary>
+            4-я часовая зона (МСК+2, UTC+5).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus3">
+            <summary>
+            5-я часовая зона (МСК+3, UTC+6).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus4">
+            <summary>
+            6-я часовая зона (МСК+4, UTC+7).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus5">
+            <summary>
+            7-я часовая зона (МСК+5, UTC+8).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus6">
+            <summary>
+            8-я часовая зона (МСК+6, UTC+9).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus7">
+            <summary>
+            9-я часовая зона (МСК+7, UTC+10).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckTimeZone.MskPlus8">
+            <summary>
+            10-я часовая зона (МСК+8, UTC+11).
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.CheckTimeZone.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.CheckTimeZone.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.CheckTimeZone">
+            <summary>
+            Тип чека:
+            <para>
+            Text - Текст
+            </para>
+            <para>
+            Sale - Продажа (приход)
+            </para>
+            <para>
+            SaleReturn - Возврат (возврат прихода)
+            </para>
+            <para>
+            Purchase - Покупка (расход)
+            </para>
+            <para>
+            PurchaseReturn - Возврат покупки (возврат расхода)
+            </para>
+            <para>
+            CorrectionSale - Чек коррекции прихода
+            </para>
+            <para>
+            CorrectionSaleReturn - Чек коррекции возврата прихода
+            </para>
+            <para>
+            CorrectionPurchase - Чек коррекции расхода
+            </para>
+            <para>
+            CorrectionPurchaseReturn - Чек коррекции возврата расхода
+            </para>
+            <para>
+            Slip - Слип, нефискальный документ
+            </para>
+            <para>
+            Fiscalization - Фискализация
+            </para>
+            <para>
+            OpenShift - Открытие смены
+            </para>
+            <para>
+            CloseShift - Z-отчёт
+            </para>
+            <para>
+            ReportX - X-отчёт
+            </para>
+            <para>
+            ReportSettlement - Отчёт о состоянии расчётов
+            </para>
+            <para>
+            CashOut - Выемка
+            </para>
+            <para>
+            CashIn - Внесение
+            </para>
+            <para>
+            OpenCashDrawer - Открытие денежного ящика
+            </para>
+            <para>
+            CopyFromFn - Копия из ФН
+            </para>
+            <para>
+            DocumentCopy - Дубликат документа
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.Text">
+            <summary>
+            Текст.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.Sale">
+            <summary>
+            Продажа (приход).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.SaleReturn">
+            <summary>
+            Возврат (возврат прихода).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.Purchase">
+            <summary>
+            Покупка (расход).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.PurchaseReturn">
+            <summary>
+            Возврат покупки (возврат расхода).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CorrectionSale">
+            <summary>
+            Чек коррекции прихода.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CorrectionSaleReturn">
+            <summary>
+            Чек коррекции возврата прихода.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CorrectionPurchase">
+            <summary>
+            Чек коррекции расхода.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CorrectionPurchaseReturn">
+            <summary>
+            Чек коррекции возврата расхода.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.Slip">
+            <summary>
+            Слип.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.Fiscalization">
+            <summary>
+            Фискализация.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.OpenShift">
+            <summary>
+            Открытие смены.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CloseShift">
+            <summary>
+            Z-отчёт.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.ReportX">
+            <summary>
+            X-отчёт.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.ReportSettlement">
+            <summary>
+            Отчёт о состоянии расчётов.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CashOut">
+            <summary>
+            Выемка.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CashIn">
+            <summary>
+            Внесение.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.OpenCashDrawer">
+            <summary>
+            Открытие денежного ящика.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CheckType.CopyFromFn">
+            <summary>
+            Копия из ФН.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.CheckType.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.CheckType.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.CheckType">
+            <summary>
+            Тип коррекции:
+            <para>
+            OnOwn - Самостоятельно
+            </para>
+            <para>
+            AsPrescribed - По предписанию налогового органа
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.CorrectionTypes.OnOwn">
+            <summary>
+            Самостоятельно
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.CorrectionTypes.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.CorrectionTypes.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.CorrectionTypes">
+            <summary>
+            Класс (тип) устройства.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.Printer">
+            <summary>
+            Принтер. Зарезервировано.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.CheckPrinter">
+            <summary>
+            Чековый принтер. Зарезервировано.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.Fr">
+            <summary>
+            Фискальный регистратор (не онлайн-ККМ). Зарезервировано.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.Kkt">
+            <summary>
+            Онлайн-ККМ, применяемая в РФ в соответствии с ФЗ-54.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.Acquiring">
+            <summary>
+            Эквайринговый терминал. Зарезервировано.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.Tsd">
+            <summary>
+            Терминал сбора данных. Зарезервировано.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.Weigher">
+            <summary>
+            Электронные весы. Зарезервировано.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceClass.LabelWeigher">
+            <summary>
+            Электронные весы с печатью этикеток. Зарезервировано.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.DeviceClass.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.DeviceClass.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.DeviceClass">
+            <summary>
+            Тип драйвера устройства:
+            <para>
+            Shtrih - Shtrih
+            </para>
+            <para>
+            Native1C - 1С(4.7)
+            </para>
+            <para>
+            AtolFRv10 - Atol
+            </para>
+            <para>
+            RrElectro - RrElectro
+            </para>
+            <para>
+            Native1C5000 - 1С(5.0)
+            </para>
+            <para>
+            KktLab - ККТ-Лаб
+            </para>
+            <para>
+            TorgBalance - Торговый баланс
+            </para>
+            <para>
+            EmulatorFR - Эмулятор
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceType.Shtrih">
+            <summary>
+            Shtrih.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceType.Native1C">
+            <summary>
+            1С(4.7).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceType.AtolFRv10">
+            <summary>
+            Atol.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceType.RrElectro">
+            <summary>
+            RrElectro.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceType.Native1C5000">
+            <summary>
+            1С(5.0).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceType.KktLab">
+            <summary>
+            ККТ-Лаб.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.DeviceType.TorgBalance">
+            <summary>
+            Торговый баланс.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.DeviceType.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.DeviceType.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.DeviceType">
+            <summary>
+            Признак способа оплаты безналичными:
+            <para>
+            FullPrepayment - Предоплата 100%
+            </para>
+            <para>
+            PartialPrepayment - Предоплата
+            </para>
+            <para>
+            Advance - Аванс
+            </para>
+            <para>
+            FullPayment - Полный расчёт
+            </para>
+            <para>
+            PartialPaymentAndCredit - Частичный расчёт и кредит
+            </para>
+            <para>
+            CreditTransfer - Передача в кредит
+            </para>
+            <para>
+            CreditPayment - Оплата кредита
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ElectronicPaymentMethod.FullPrepayment">
+            <summary>
+            Предоплата 100%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ElectronicPaymentMethod.PartialPrepayment">
+            <summary>
+            Предоплата.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ElectronicPaymentMethod.Advance">
+            <summary>
+            Аванс.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ElectronicPaymentMethod.FullPayment">
+            <summary>
+            Полный расчёт.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ElectronicPaymentMethod.PartialPaymentAndCredit">
+            <summary>
+            Частичный расчёт и кредит.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ElectronicPaymentMethod.CreditTransfer">
+            <summary>
+            Передача в кредит.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.ElectronicPaymentMethod.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.ElectronicPaymentMethod.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.ElectronicPaymentMethod">
+            <summary>
+            Признак подтверждения кода маркировки при закрытии сессии регистрации:
+            <para>
+            Included - Код маркировки включён в документ реализации
+            </para>
+            <para>
+            NotIncluded - Код маркировки не включён в документ реализации
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.KmConfirmationType.Included">
+            <summary>
+            Код маркировки включён в документ реализации.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.KmConfirmationType.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.KmConfirmationType.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.KmConfirmationType">
+            <summary>
+            Статус лицензии Сервера ККМ:
+            <para>
+            None — проверка ещё не проводилась
+            </para>
+            <para>
+            Ok — лицензия присутствует
+            </para>
+            <para>
+            Fail — лицензия отсутствует
+            </para>
+            <para>
+            Blocked — лицензия заблокирована
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LicenseStatus.None">
+            <summary>
+            Проверка ещё не проводилась.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LicenseStatus.Ok">
+            <summary>
+            Лицензия присутствует.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LicenseStatus.Fail">
+            <summary>
+            Лицензия отсутствует.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.LicenseStatus.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.LicenseStatus.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.LicenseStatus">
+            <summary>
+            Стиль разделительной линии:
+            <para>
+            Solid - Сплошная линия (по умолчанию)
+            </para>
+            <para>
+            Bold - Жирная линия
+            </para>
+            <para>
+            Dashed - Штриховая линия
+            </para>
+            <para>
+            Dotted - Пунктирная линия
+            </para>
+            <para>
+            Double - Двойная линия
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LineStyle.Solid">
+            <summary>
+            Сплошная линия (по умолчанию).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LineStyle.Bold">
+            <summary>
+            Жирная линия.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LineStyle.Dashed">
+            <summary>
+            Штриховая линия.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LineStyle.Dotted">
+            <summary>
+            Пунктирная линия.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.LineStyle.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.LineStyle.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.LineStyle">
+            <summary>
+            Статус локального модуля:
+            <para>Unknown — неизвестно</para>
+            <para>Ready — готов</para>
+            <para>Initialization — инициализация</para>
+            <para>Failure — ошибка</para>
+            <para>NotConfigured — не настроен</para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LocalModuleStatus.Unknown">
+            <summary>
+            Неизвестно.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LocalModuleStatus.Ready">
+            <summary>
+            Готов.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LocalModuleStatus.Initialization">
+            <summary>
+            Инициализация.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.LocalModuleStatus.Failure">
+            <summary>
+            Ошибка.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.LocalModuleStatus.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.LocalModuleStatus.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.LocalModuleStatus">
+            <summary>
+            Планируемый статус товара при проверке кода маркировки (таблица 105 ФФД):
+            <para>
+            NotSpecified - Не задан (значение по умолчанию в запросе)
+            </para>
+            <para>
+            Sold - Реализован
+            </para>
+            <para>
+            InSale - Мерный товар в стадии реализации
+            </para>
+            <para>
+            Returned - Возвращён
+            </para>
+            <para>
+            PartiallyReturned - Часть товара возвращена
+            </para>
+            <para>
+            PieceInSale - Штучный товар в стадии реализации
+            </para>
+            <para>
+            MeasuredSold - Мерный товар реализован
+            </para>
+            <para>
+            Unchanged - Статус не изменился
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MarkingPlannedStatus.NotSpecified">
+            <summary>
+            Не задан (значение по умолчанию в запросе).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MarkingPlannedStatus.Sold">
+            <summary>
+            Реализован.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MarkingPlannedStatus.InSale">
+            <summary>
+            Мерный товар в стадии реализации.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MarkingPlannedStatus.Returned">
+            <summary>
+            Возвращён.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MarkingPlannedStatus.PartiallyReturned">
+            <summary>
+            Часть товара возвращена.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MarkingPlannedStatus.PieceInSale">
+            <summary>
+            Штучный товар в стадии реализации.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MarkingPlannedStatus.MeasuredSold">
+            <summary>
+            Мерный товар реализован.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.MarkingPlannedStatus.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.MarkingPlannedStatus.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.MarkingPlannedStatus">
+            <summary>
+            Мера количества предмета расчёта (таблица 114 ФФД):
+            <para>
+            Piece - Штука или единица (поштучная реализация)
+            </para>
+            <para>
+            Gram - Грамм
+            </para>
+            <para>
+            Kilogram - Килограмм
+            </para>
+            <para>
+            Tonne - Тонна
+            </para>
+            <para>
+            Centimeter - Сантиметр
+            </para>
+            <para>
+            Decimeter - Дециметр
+            </para>
+            <para>
+            Meter - Метр
+            </para>
+            <para>
+            SquareCentimeter - Квадратный сантиметр
+            </para>
+            <para>
+            SquareDecimeter - Квадратный дециметр
+            </para>
+            <para>
+            SquareMeter - Квадратный метр
+            </para>
+            <para>
+            Milliliter - Миллилитр
+            </para>
+            <para>
+            Liter - Литр
+            </para>
+            <para>
+            CubicMeter - Кубический метр
+            </para>
+            <para>
+            KilowattHour - Киловатт-час
+            </para>
+            <para>
+            Gigacalorie - Гигакалория
+            </para>
+            <para>
+            Day - Сутки
+            </para>
+            <para>
+            Hour - Час
+            </para>
+            <para>
+            Minute - Минута
+            </para>
+            <para>
+            Second - Секунда
+            </para>
+            <para>
+            Kilobyte - Килобайт
+            </para>
+            <para>
+            Megabyte - Мегабайт
+            </para>
+            <para>
+            Gigabyte - Гигабайт
+            </para>
+            <para>
+            Terabyte - Терабайт
+            </para>
+            <para>
+            Other - Иная единица измерения
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Piece">
+            <summary>
+            Штука или единица (поштучная реализация).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Gram">
+            <summary>
+            Грамм.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Kilogram">
+            <summary>
+            Килограмм.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Tonne">
+            <summary>
+            Тонна.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Centimeter">
+            <summary>
+            Сантиметр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Decimeter">
+            <summary>
+            Дециметр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Meter">
+            <summary>
+            Метр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.SquareCentimeter">
+            <summary>
+            Квадратный сантиметр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.SquareDecimeter">
+            <summary>
+            Квадратный дециметр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.SquareMeter">
+            <summary>
+            Квадратный метр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Milliliter">
+            <summary>
+            Миллилитр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Liter">
+            <summary>
+            Литр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.CubicMeter">
+            <summary>
+            Кубический метр.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.KilowattHour">
+            <summary>
+            Киловатт-час.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Gigacalorie">
+            <summary>
+            Гигакалория.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Day">
+            <summary>
+            Сутки.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Hour">
+            <summary>
+            Час.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Minute">
+            <summary>
+            Минута.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Second">
+            <summary>
+            Секунда.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Kilobyte">
+            <summary>
+            Килобайт.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Megabyte">
+            <summary>
+            Мегабайт.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Gigabyte">
+            <summary>
+            Гигабайт.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.MeasureOfQuantity.Terabyte">
+            <summary>
+            Терабайт.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.MeasureOfQuantity.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.MeasureOfQuantity.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.MeasureOfQuantity">
+            <summary>
+            Выравнивание изображения при печати или загрузке в ККТ:
+            <para>
+            Left - По левому краю
+            </para>
+            <para>
+            Center - По центру
+            </para>
+            <para>
+            Right - По правому краю
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PictureAlignment.Left">
+            <summary>
+            По левому краю.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PictureAlignment.Center">
+            <summary>
+            По центру.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.PictureAlignment.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.PictureAlignment.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.PictureAlignment">
+            <summary>
+            Выравнивание строки или штрихкода при печати:
+            <para>
+            Left - По левому краю
+            </para>
+            <para>
+            Center - По центру
+            </para>
+            <para>
+            Right - По правому краю
+            </para>
+            <para>
+            Width - На всю ширину
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintAlignment.Left">
+            <summary>
+            По левому краю.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintAlignment.Center">
+            <summary>
+            По центру.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintAlignment.Right">
+            <summary>
+            По правому краю.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.PrintAlignment.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.PrintAlignment.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.PrintAlignment">
+            <summary>
+            Шрифт текстовой строки документа:
+            <para>
+            Normal - Обычный
+            </para>
+            <para>
+            Bold - Жирный
+            </para>
+            <para>
+            Small - Мелкий
+            </para>
+            <para>
+            Medium - Средний
+            </para>
+            <para>
+            Big - Крупный
+            </para>
+            <para>
+            H1 - Заголовок 1
+            </para>
+            <para>
+            H2 - Заголовок 2
+            </para>
+            <para>
+            H3 - Заголовок 3
+            </para>
+            <para>
+            H4 - Заголовок 4
+            </para>
+            <para>
+            H5 - Заголовок 5
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.Normal">
+            <summary>
+            Обычный
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.Bold">
+            <summary>
+            Жирный
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.Small">
+            <summary>
+            Мелкий
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.Medium">
+            <summary>
+            Средний
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.Big">
+            <summary>
+            Крупный
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.H1">
+            <summary>
+            Заголовок 1
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.H2">
+            <summary>
+            Заголовок 2
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.H3">
+            <summary>
+            Заголовок 3
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.PrintFont.H4">
+            <summary>
+            Заголовок 4
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.PrintFont.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.PrintFont.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.PrintFont">
+            <summary>
+            Статус выполнения задачи печати в очереди.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.QueueTaskStatus.New">
+            <summary>
+            Новая задача, обработка ещё не началась (в очереди).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.QueueTaskStatus.Sent">
+            <summary>
+            Задача отправлена на выполнение.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.QueueTaskStatus.Ok">
+            <summary>
+            Задача удачно обработана.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.QueueTaskStatus.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.QueueTaskStatus.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.QueueTaskStatus">
+            <summary>
+            Состояние кассовой смены:
+            <para>
+            Closed - Смена закрыта
+            </para>
+            <para>
+            Opened - Смена открыта
+            </para>
+            <para>
+            Expired - Смена истекла (открыта более 24 часов)
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ShiftState.Closed">
+            <summary>
+            Смена закрыта
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.ShiftState.Opened">
+            <summary>
+            Смена открыта
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.ShiftState.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.ShiftState.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.ShiftState">
+            <summary>
+            Признак предмета расчёта (тег 1212 ФФД):
+            <para>
+            NotApplicable - Не применяется
+            </para>
+            <para>
+            Goods - Товар (за исключением подакцизного)
+            </para>
+            <para>
+            ExcisableGoods - Подакцизный товар
+            </para>
+            <para>
+            Work - Работа
+            </para>
+            <para>
+            Service - Услуга
+            </para>
+            <para>
+            GamblingStake - Ставка (азартные игры)
+            </para>
+            <para>
+            GamblingPrize - Выигрыш (азартные игры)
+            </para>
+            <para>
+            LotteryTicket - Лотерейный билет или ставка
+            </para>
+            <para>
+            LotteryPrize - Выигрыш в лотерее
+            </para>
+            <para>
+            IntellectualProperty - Право на использование РИД или средств индивидуализации
+            </para>
+            <para>
+            Advance - Аванс, задаток, предоплата и аналогичные предметы расчёта
+            </para>
+            <para>
+            AgentFee - Агентское вознаграждение
+            </para>
+            <para>
+            Payout - Выплата (взнос, пени, штраф, вознаграждение, бонус и т.п.)
+            </para>
+            <para>
+            Other - Иной предмет расчёта
+            </para>
+            <para>
+            PropertyRight - Имущественное право
+            </para>
+            <para>
+            NonOperatingIncome - Внереализационный доход
+            </para>
+            <para>
+            OtherPayments - Иные платежи и взносы
+            </para>
+            <para>
+            TradeFee - Торговый сбор
+            </para>
+            <para>
+            TouristTax - Туристический налог
+            </para>
+            <para>
+            Deposit - Залог
+            </para>
+            <para>
+            Expense - Расход
+            </para>
+            <para>
+            PensionContributionIp - Взносы на ОПС ИП
+            </para>
+            <para>
+            PensionContribution - Взносы на ОПС
+            </para>
+            <para>
+            MedicalContributionIp - Взносы на ОМС ИП
+            </para>
+            <para>
+            MedicalContribution - Взносы на ОМС
+            </para>
+            <para>
+            SocialContribution - Взносы на ОСС
+            </para>
+            <para>
+            CasinoPayment - Платёж казино
+            </para>
+            <para>
+            CashWithdrawalByAgent - Выдача денежных средств банковским платёжным агентом
+            </para>
+            <para>
+            ExcisableMarkedWithoutCode - Подакцизный товар с маркировкой без кода (АТНМ)
+            </para>
+            <para>
+            ExcisableMarkedWithCode - Подакцизный товар с маркировкой с кодом (АТМ)
+            </para>
+            <para>
+            MarkedWithoutCode - Товар с маркировкой без кода, не подакцизный (ТНМ)
+            </para>
+            <para>
+            MarkedWithCode - Товар с маркировкой с кодом, не подакцизный (ТМ)
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.NotApplicable">
+            <summary>
+            Не применяется.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Goods">
+            <summary>
+            Товар (за исключением подакцизного).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.ExcisableGoods">
+            <summary>
+            Подакцизный товар.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Work">
+            <summary>
+            Работа.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Service">
+            <summary>
+            Услуга.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.GamblingStake">
+            <summary>
+            Ставка (азартные игры).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.GamblingPrize">
+            <summary>
+            Выигрыш (азартные игры).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.LotteryTicket">
+            <summary>
+            Лотерейный билет или ставка.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.LotteryPrize">
+            <summary>
+            Выигрыш в лотерее.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.IntellectualProperty">
+            <summary>
+            Право на использование РИД или средств индивидуализации.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Advance">
+            <summary>
+            Аванс, задаток, предоплата и аналогичные предметы расчёта.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.AgentFee">
+            <summary>
+            Агентское вознаграждение.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Payout">
+            <summary>
+            Выплата (взнос, пени, штраф, вознаграждение, бонус и т.п.).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Other">
+            <summary>
+            Иной предмет расчёта.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.PropertyRight">
+            <summary>
+            Имущественное право.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.NonOperatingIncome">
+            <summary>
+            Внереализационный доход.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.OtherPayments">
+            <summary>
+            Иные платежи и взносы.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.TradeFee">
+            <summary>
+            Торговый сбор.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.TouristTax">
+            <summary>
+            Туристический налог.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Deposit">
+            <summary>
+            Залог.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.Expense">
+            <summary>
+            Расход.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.PensionContributionIp">
+            <summary>
+            Взносы на ОПС ИП.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.PensionContribution">
+            <summary>
+            Взносы на ОПС.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.MedicalContributionIp">
+            <summary>
+            Взносы на ОМС ИП.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.MedicalContribution">
+            <summary>
+            Взносы на ОМС.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.SocialContribution">
+            <summary>
+            Взносы на ОСС.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.CasinoPayment">
+            <summary>
+            Платёж казино.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.CashWithdrawalByAgent">
+            <summary>
+            Выдача денежных средств банковским платёжным агентом.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.ExcisableMarkedWithoutCode">
+            <summary>
+            Подакцизный товар с маркировкой без кода (АТНМ).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.ExcisableMarkedWithCode">
+            <summary>
+            Подакцизный товар с маркировкой с кодом (АТМ).
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignCalculationObject.MarkedWithoutCode">
+            <summary>
+            Товар с маркировкой без кода, не подакцизный (ТНМ).
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.SignCalculationObject.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.SignCalculationObject.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.SignCalculationObject">
+            <summary>
+            Признак способа расчёта (тег 1214 ФФД):
+            <para>
+            NotApplicable - Не применяется
+            </para>
+            <para>
+            FullPrepayment - Предоплата полная
+            </para>
+            <para>
+            PartialPrepayment - Предоплата частичная
+            </para>
+            <para>
+            Advance - Аванс
+            </para>
+            <para>
+            FullPayment - Полная оплата
+            </para>
+            <para>
+            PartialPaymentAndCredit - Частичная оплата и кредит
+            </para>
+            <para>
+            CreditTransfer - Передача в кредит
+            </para>
+            <para>
+            CreditPayment - Оплата кредита
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignMethodCalculation.NotApplicable">
+            <summary>
+            Не применяется.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignMethodCalculation.FullPrepayment">
+            <summary>
+            Предоплата полная.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignMethodCalculation.PartialPrepayment">
+            <summary>
+            Предоплата частичная.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignMethodCalculation.Advance">
+            <summary>
+            Аванс.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignMethodCalculation.FullPayment">
+            <summary>
+            Полная оплата.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignMethodCalculation.PartialPaymentAndCredit">
+            <summary>
+            Частичная оплата и кредит.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.SignMethodCalculation.CreditTransfer">
+            <summary>
+            Передача в кредит.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.SignMethodCalculation.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.SignMethodCalculation.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.SignMethodCalculation">
+            <summary>
+            Ставка НДС:
+            none — Без НДС;
+            Vat0 — НДС 0%;
+            Vat5 — НДС 5%;
+            Vat7 — НДС 7%;
+            Vat10 — НДС 10%;
+            Vat18 — НДС 18%;
+            Vat20 — НДС 20%;
+            Vat22 — НДС 22%
+            Расчётные ставки:
+            Vat5_105 — 5/105%;
+            Vat7_107 — 7/107%;
+            Vat10_110 — 10/110%;
+            Vat18_118 — 18/118%;
+            Vat20_120 — 20/120%;
+            Vat22_122 — 22/122%
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.None">
+            <summary>
+            Без НДС.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat0">
+            <summary>
+            НДС 0%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat5">
+            <summary>
+            НДС 5%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat7">
+            <summary>
+            НДС 7%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat10">
+            <summary>
+            НДС 10%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat18">
+            <summary>
+            НДС 18%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat20">
+            <summary>
+            НДС 20%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat22">
+            <summary>
+            НДС 22%.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat5_105">
+            <summary>
+            Расчётная ставка НДС 5/105.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat7_107">
+            <summary>
+            Расчётная ставка НДС 7/107.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat10_110">
+            <summary>
+            Расчётная ставка НДС 10/110.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat18_118">
+            <summary>
+            Расчётная ставка НДС 18/118.
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxRate.Vat20_120">
+            <summary>
+            Расчётная ставка НДС 20/120.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.TaxRate.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.TaxRate.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.TaxRate">
+            <summary>
+            Сериализует TaxRate в строку ставки НДС, которую ждёт сервер ККМ
+            (none, 0, 5, 7, 10, 18, 20, 22, 5/105, 7/107, 10/110, 18/118, 20/120, 22/122).
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.TaxRateJsonConverter.Read()">
+            <summary>
+            Неизвестная строка — без НДС.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.TaxRateJsonConverter.Write()">
+            <summary>
+            Неизвестная ставка — "none".
+            </summary>
+        </member>
+        <member name="T:Dto.Enums.TaxRateJsonConverter">
+            <summary>
+            Система налогообложения:
+            <para>
+            ОСН - Общий
+            </para>
+            <para>
+            УСН - Упрощенная Доход
+            </para>
+            <para>
+            УСНД_Р - Упрощенная Доход минус Расход
+            </para>
+            <para>
+            ЕНВД - Единый налог на вмененный доход
+            </para>
+            <para>
+            ЕСН - Единый сельскохозяйственный налог
+            </para>
+            <para>
+            ПСН - Патентная система налогообложения
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxSystem.Osn">
+            <summary>
+            Общий
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxSystem.Usn">
+            <summary>
+            Упрощенная Доход
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxSystem.UsnDr">
+            <summary>
+            Упрощенная Доход минус Расход
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxSystem.Envd">
+            <summary>
+            Единый налог на вмененный доход
+            </summary>
+        </member>
+        <member name="F:Dto.Enums.TaxSystem.Esn">
+            <summary>
+            Единый сельскохозяйственный налог
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.TaxSystem.getValue()">
+            <summary>
+            Числовое значение элемента.
+            </summary>
+        </member>
+        <member name="M:Dto.Enums.TaxSystem.fromValue()">
+            <summary>
+            Элемент по числовому значению. Нет такого значения — null.
+            </summary>
+        </member>
+        <member name="T:Dto.Positions.TaxSystem">
+            <summary>
+            Строка документа — одна строка таблицы Positions.
+            Вид строки определяется заполненными колонками:
+            <para>
+            FiscalString = true — фискальная строка (товар, услуга), её добавляет AddPosition;
+            </para>
+            <para>
+            PictureValue — картинка;
+            </para>
+            <para>
+            BarcodeValue — штрихкод;
+            </para>
+            <para>
+            lineStyle — разделительная линия;
+            </para>
+            <para>
+            иначе — текст (Text), его добавляет AddText.
+            </para>
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.FiscalString">
+            <summary>
+            Признак фискальной строки (товар, услуга).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Name">
+            <summary>
+            Наименование товара или услуги.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Quantity">
+            <summary>
+            Количество.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.PriceWithDiscount">
+            <summary>
+            Цена единицы с учётом скидок и наценок.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.SumWithDiscount">
+            <summary>
+            Сумма позиции с учётом скидок и наценок.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Tax">
+            <summary>
+            Ставка НДС.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.SignCalculationObject">
+            <summary>
+            Признак предмета расчёта.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.SignMethodCalculation">
+            <summary>
+            Признак способа расчёта.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.MeasureOfQuantity">
+            <summary>
+            Мера количества предмета расчёта (ФФД 1.2).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.MeasurementUnit">
+            <summary>
+            Единица измерения предмета расчёта.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.AdditionalAttribute">
+            <summary>
+            Дополнительный реквизит предмета расчёта.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Cis">
+            <summary>
+            Код маркировки (КИЗ) как есть. Передаётся в данных кода товара (GoodCodeData.Barcode).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Cis_Base64">
+            <summary>
+            Считанный штрихкод маркировки в Base64. Передаётся в данных кода товара (GoodCodeData.MarkingCode).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.CommodityGroup">
+            <summary>
+            Тип товара.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.CountryOfOrigin">
+            <summary>
+            Код страны происхождения.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.CustomsDeclaration">
+            <summary>
+            Номер таможенной декларации.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Department">
+            <summary>
+            Отдел (секция).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.DiscountSum">
+            <summary>
+            Сумма скидки.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.ExciseAmount">
+            <summary>
+            Сумма акциза.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.FractionalQuantityDenominator">
+            <summary>
+            Дробное количество маркированного товара: знаменатель.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.FractionalQuantityNumerator">
+            <summary>
+            Дробное количество маркированного товара: числитель.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.GTIN">
+            <summary>
+            GTIN (код товара).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.SerialNumber">
+            <summary>
+            Серийный номер товара.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.StampType">
+            <summary>
+            Тип маркировки: «02» — мех, «05» — табак, «1520» — обувь.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.IndustryAttributeAttributeValue">
+            <summary>
+            Отраслевой реквизит: идентификатор проверки кода маркировки (для онлайн-проверки — параметры UUID и Time).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.IndustryAttributeDocumentDate">
+            <summary>
+            Отраслевой реквизит: дата документа-основания в формате «DD.MM.YYYY».
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.IndustryAttributeDocumentNumber">
+            <summary>
+            Отраслевой реквизит: номер документа-основания.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.IndustryAttributeIdentifierFoiv">
+            <summary>
+            Отраслевой реквизит: идентификатор ФОИВ (тег 1262).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.SignSubjectCalculationAgent">
+            <summary>
+            Признак агента по предмету расчёта.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.PayingAgentOperation">
+            <summary>
+            Операция платёжного агента.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.PayingAgentPhone">
+            <summary>
+            Телефоны платёжного агента.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.ReceivePaymentsOperatorPhone">
+            <summary>
+            Телефоны оператора по приёму платежей (тег 1074).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.MoneyTransferOperatorAddress">
+            <summary>
+            Адрес оператора перевода (тег 1005).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.MoneyTransferOperatorName">
+            <summary>
+            Наименование оператора перевода (тег 1026).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.MoneyTransferOperatorPhone">
+            <summary>
+            Телефоны оператора перевода (тег 1075).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.MoneyTransferOperatorVATIN">
+            <summary>
+            ИНН оператора перевода (тег 1016).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.VendorDataName">
+            <summary>
+            Наименование поставщика.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.VendorDataPhones">
+            <summary>
+            Телефоны поставщика.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.VendorDataVatin">
+            <summary>
+            ИНН поставщика.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.TaxSum">
+            <summary>
+            Сумма НДС.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Text">
+            <summary>
+            Текст. Для текстовой строки — сама строка (поддерживаются префиксы [big], [bold], [center], [QR], [line] и др.);
+            для фискальной строки — текст, который печатается после неё.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Font">
+            <summary>
+            Шрифт текстовой строки.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.Alignment">
+            <summary>
+            Выравнивание текстовой строки.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.TextFont">
+            <summary>
+            Шрифт текста, который печатается после фискальной строки.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.TextAlignment">
+            <summary>
+            Выравнивание текста, который печатается после фискальной строки.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.lineStyle">
+            <summary>
+            Стиль разделительной строки. Если задан, строка печатается как разделительная линия.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.BarcodeType">
+            <summary>
+            Тип штрихкода.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.BarcodeValue">
+            <summary>
+            Значение штрихкода в текстовом виде или в Base64 (Base64 коннектор определяет сам).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.BarcodeAlignment">
+            <summary>
+            Выравнивание штрихкода.
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.PictureValue">
+            <summary>
+            Картинка в Base64 (BMP или PNG).
+            </summary>
+        </member>
+        <member name="F:Dto.Positions.Position.PictureAlignment">
+            <summary>
+            Выравнивание картинки.
+            </summary>
+        </member>
+        <member name="T:Dto.Positions.Position">
+            <summary>
+            Таблица строк документа Positions.
+            </summary>
+        </member>
+        <member name="M:Dto.Positions.Position.PositionTable.Add()">
+            <summary>
+            Добавляет пустую строку и возвращает её — так добавляются штрихкод, картинка и разделительная линия.
+            </summary>
+        </member>
+        <member name="T:Dto.Positions.Position.PositionTable">
+            <summary>
+            Результат проверки одного кода маркировки (CodeMarkInfo и элемент codes).
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Cis">
+            <summary>
+            Полный КИ/КиЗ.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.DataMatrix">
+            <summary>
+            PNG DataMatrix в Base64.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Valid">
+            <summary>
+            Структура КИ/КиЗ валидна.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.PrintView">
+            <summary>
+            КИ/КиЗ без криптоподписи.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.GroupIds">
+            <summary>
+            Товарные группы.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Verified">
+            <summary>
+            Криптопроверка пройдена.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Realizable">
+            <summary>
+            Статус «В обороте».
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Utilised">
+            <summary>
+            КМ нанесён на упаковку.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Found">
+            <summary>
+            КМ найден.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ExpireDate">
+            <summary>
+            Срок годности.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.VariableExpirations">
+            <summary>
+            Вариативные сроки годности.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ProductionDate">
+            <summary>
+            Дата производства.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ProductWeight">
+            <summary>
+            Вес, г.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.PrVetDocument">
+            <summary>
+            Ветеринарный документ.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.IsOwner">
+            <summary>
+            КМ принадлежит ИНН из запроса.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ErrorCode">
+            <summary>
+            Код ошибки проверки КМ. 0 — ошибки нет.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ServiceCode">
+            <summary>
+            Сервисный код элемента.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Message">
+            <summary>
+            Текст ошибки.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.IsTracking">
+            <summary>
+            Прослеживаемость в товарной группе включена.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Sold">
+            <summary>
+            Товар продан.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Gtin">
+            <summary>
+            GTIN.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.PackageType">
+            <summary>
+            Тип упаковки.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Parent">
+            <summary>
+            КИ агрегата.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ProducerInn">
+            <summary>
+            ИНН производителя.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Mrp">
+            <summary>
+            Максимальная розничная цена, коп.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.GrayZone">
+            <summary>
+            Серая зона.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Smp">
+            <summary>
+            Единая минимальная цена, коп.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.IsBlocked">
+            <summary>
+            КМ заблокирован.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.IsGreyGtin">
+            <summary>
+            Некорректный GTIN.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.Ogvs">
+            <summary>
+            Органы, установившие блокировку.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.InnerUnitCount">
+            <summary>
+            Количество единиц, объём или вес во вложении.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.SoldUnitCount">
+            <summary>
+            Продано или возвращено.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ProductionSerialNumber">
+            <summary>
+            Номер серии.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.ProductionBatchNumber">
+            <summary>
+            Номер партии.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.FactorySerialNumber">
+            <summary>
+            Заводской номер.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.PackageQuantity">
+            <summary>
+            Ёмкость групповой упаковки.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.CodeMarkInfo.EliminationState">
+            <summary>
+            Выбытие, допускающее продажу.
+            </summary>
+        </member>
+        <member name="T:Dto.Results.CodeMarkInfo">
+            <summary>
+            Строка таблицы счётчиков Counter — итоги по одному типу операции.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Operation">
+            <summary>
+            Тип операции: «Приход», «Возврат прихода», «Расход», «Возврат расхода».
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Count">
+            <summary>
+            Количество операций.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Sum">
+            <summary>
+            Сумма операций.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.SalesCorrectionCount">
+            <summary>
+            Количество коррекций этого типа операции.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.SalesCorrectionSum">
+            <summary>
+            Сумма коррекций этого типа операции.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Cash">
+            <summary>
+            Сумма оплат наличными.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Electronically">
+            <summary>
+            Сумма оплат безналичными.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Prepaid">
+            <summary>
+            Сумма оплат авансом.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Credit">
+            <summary>
+            Сумма оплат в кредит.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.Barter">
+            <summary>
+            Сумма оплат встречным предоставлением.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.DiscountSum">
+            <summary>
+            Сумма предоставленных скидок.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.DiscountCount">
+            <summary>
+            Количество предоставленных скидок.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.AddingSum">
+            <summary>
+            Сумма надбавок.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.Counter.AddingCount">
+            <summary>
+            Количество надбавок.
+            </summary>
+        </member>
+        <member name="T:Dto.Results.Counter">
+            <summary>
+            Элемент списка ККТ
+            </summary>
+        </member>
+        <member name="F:Dto.Results.DeviceListResponse.DeviceName">
+            <summary>
+            Имя устройства.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.DeviceListResponse.Driver">
+            <summary>
+            Тип драйвера
+            </summary>
+        </member>
+        <member name="F:Dto.Results.DeviceListResponse.Pool">
+            <summary>
+            Имя пула, в который входит устройство.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.DeviceListResponse.DeviceStatusDescription">
+            <summary>
+            Описание статуса устройства.
+            </summary>
+        </member>
+        <member name="T:Dto.Results.DeviceListResponse">
+            <summary>
+            Лицензия ККТ
+            </summary>
+        </member>
+        <member name="F:Dto.Results.KktLicense.Number">
+            <summary>
+            Номер лицензии.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.KktLicense.Name">
+            <summary>
+            Наименование лицензии.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.KktLicense.ValidFrom">
+            <summary>
+            Действует с.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.KktLicense.ValidUntil">
+            <summary>
+            Действует до.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.KktLicense.UnitVersion">
+            <summary>
+            Версия узла
+            </summary>
+        </member>
+        <member name="F:Dto.Results.KktLicense.Description">
+            <summary>
+            Описание лицензии.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.KktLicense.IsActive">
+            <summary>
+            Признак активной лицензии.
+            </summary>
+        </member>
+        <member name="T:Dto.Results.KktLicense">
+            <summary>
+            Подписи полей JSON для Description.
+            </summary>
+        </member>
+        <member name="M:Dto.Results.ReportFieldDescriptions.ForKey()">
+            <summary>
+            Описание по последней части ключа ReportValues. Нет описания — пустая строка.
+            </summary>
+        </member>
+        <member name="T:Dto.Results.ReportFieldDescriptions">
+            <summary>
+            Строка таблицы
+            </summary>
+        </member>
+        <member name="F:Dto.Results.ReportValue.Key">
+            <summary>
+            Ключ поля в JSON ответа
+            </summary>
+        </member>
+        <member name="F:Dto.Results.ReportValue.Value">
+            <summary>
+            Значение поля строкой: логическое — True или False, число — как в ответе,
+            известное перечисление — именем элемента (ShiftState со значением 2 даёт Opened), пустое (null) — пустая строка.
+            </summary>
+        </member>
+        <member name="F:Dto.Results.ReportValue.Description">
+            <summary>
+            Описание поля.
+            </summary>
+        </member>
+    </members>
+</doc>

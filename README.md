@@ -10,7 +10,7 @@
 
 **JDK 21** и **Maven**.  
 **Сервер ККМ 4** — служба печати (по умолчанию `localhost:4398`).  
-**Библиотека `RBSoftSkkm`** (`ru.rbsoft:RBSoftSkkm`) — в демо подключена актуальная версия, установленная в локальный репозиторий Maven.
+**Пакет `SkkmConnector`** (`ru.rbsoft:SkkmConnector`) — в демо подключена актуальная версия, установленная в локальный репозиторий Maven.
 
 # Настройка среды
 
@@ -59,7 +59,7 @@
 
 # Установка
 
-Для начала работы нужен проект демо и библиотека `RBSoftSkkm` (см. `dependency` в `pom.xml`, версия например `1.34.42`). Библиотеку один раз устанавливаем в локальный репозиторий Maven из её проекта:
+Для начала работы нужен проект демо и пакет `SkkmConnector` (см. `dependency` в `pom.xml`, версия например `1.34.42`). Пакет один раз устанавливаем в локальный репозиторий Maven из её проекта:
 
 ```powershell
 cd SKKMConnectorJava
@@ -73,7 +73,7 @@ cd Demo-SKKMConnectorJava
 mvn compile exec:java
 ```
 
-Либо откройте проект в IntelliJ IDEA и запустите класс `rbsoftskkm.Program`. Готовый jar со всеми зависимостями собирает `mvn package` (`target/RBSoftSkkm-Demo-<версия>-jar-with-dependencies.jar`).  
+Либо откройте проект в IntelliJ IDEA и запустите класс `Program`. Готовый jar со всеми зависимостями собирает `mvn package` (`target/SkkmMavenSample-<версия>-jar-with-dependencies.jar`).  
 Сервер ККМ должен быть запущен, касса добавлена и доступна.
 
 # "Подключение"
@@ -117,14 +117,14 @@ mvn compile exec:java
 
 ## Добавить свой пример
 
-**В существующую группу** — создайте класс в папке группы (`src/main/java/rbsoftskkm/examples/<группа>/`),
+**В существующую группу** — создайте класс в папке группы (`Examples/<группа>/`),
 унаследуйте его от `Sample` и задайте константы `GroupPath`, `Title`, `SortOrder` и один публичный метод
 без параметров, который возвращает `SkkmConnector`:
 
 ```java
-package rbsoftskkm.examples;
+package Examples;
 
-import rbsoftskkm.core.SkkmConnector;
+import Core.SkkmConnector;
 
 public class MyPing extends Sample {
     public static final String GroupPath = "Служебные";
@@ -142,8 +142,8 @@ public class MyPing extends Sample {
 }
 ```
 
-**Новая группа** — создайте новую папку в `src/main/java/rbsoftskkm/examples/` и укажите в примере новый
-`GroupPath` (путь через `|`, если нужна вложенность — см. `FolderOrder` в `ui/Examples.java`
+**Новая группа** — создайте новую папку в `Examples/` и укажите в примере новый
+`GroupPath` (путь через `|`, если нужна вложенность — см. `FolderOrder` в `Ui/ExampleHost.java`
 для порядка отображения). Класс подхватится сам, без правок в других местах.
 
 Полное описание всех методов, полей и типов — в
@@ -154,7 +154,7 @@ public class MyPing extends Sample {
 - **Java 21** — язык и среда выполнения.
 - **Swing** — интерфейс настольного приложения (дерево / запрос / ответ, перетаскиваемые панели).
 - **FlatLaf 3.5** — тёмная тема оформления.
-- **RBSoftSkkm** — сам коннектор, подключён из локального репозитория Maven (`mvn install` в проекте коннектора).
+- **SkkmConnector** — сам коннектор, подключён из локального репозитория Maven (`mvn install` в проекте коннектора).
 - **Maven** — сборка и запуск (`mvn compile exec:java`, `mvn package`).
 
 ## Лицензия
