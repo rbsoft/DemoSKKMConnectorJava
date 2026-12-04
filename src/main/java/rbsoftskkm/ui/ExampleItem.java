@@ -1,38 +1,34 @@
 package rbsoftskkm.ui;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+import java.util.Set;
+import rbsoftskkm.core.SkkmConnector;
 import rbsoftskkm.examples.Sample;
 
-import java.lang.reflect.Method;
-
-/**
- * Один пример: где лежит в дереве, как называется и какой метод вызывать.
- */
-public class ExampleItem {
-
+public final class ExampleItem {
     public String[] GroupPath = new String[0];
     public String Title = "";
-    public boolean NeedDocumentId;
+    public String MethodName = "";
+    public boolean DocumentIdOptional;
+    public boolean GuidOptional;
     public int SortOrder;
+    public Set<String> Fields = new HashSet<>();
     public Sample Instance;
     public Method Method;
 
-    @Override
-    public String toString() {
-        return Title;
+    public boolean Uses(String field) {
+        return Fields.contains(field);
     }
 
-    /** Метод HTTP выводится из имени метода примера, как в оригинале. */
-    public String HttpMethod() {
-        String name = Method.getName();
-        if (name.startsWith("Get")) {
-            return "GET";
+    public SkkmConnector Run() throws Exception {
+        try {
+            return (SkkmConnector) Method.invoke(Instance);
+        } catch (InvocationTargetException e) {
+            if (e.getCause() instanceof Exception cause)
+                throw cause;
+            throw e;
         }
-        if (name.startsWith("Delete")) {
-            return "DELETE";
-        }
-        if (name.startsWith("Put")) {
-            return "PUT";
-        }
-        return "POST";
     }
 }

@@ -1,258 +1,166 @@
-# Демо приложение коннектора для Сервера ККМ (Java)
+# Демо приложение SkkmConnector
 
-Настольное приложение (Swing), которое показывает возможности библиотеки
-[`RBSoftSkkm`](https://github.com/kaw3var/SKKMConnectorJava) вживую:
-для каждого метода коннектора есть готовый пример - его **исходный код** видно на
-экране, а **ответ сервера** приходит после нажатия «Выполнить».
+Настольное приложение, которое показывает возможности библиотеки
+[`SkkmConnector`](https://github.com/kaw3var/SKKMConnectorJava) вживую:
+для каждого метода коннектора есть готовый пример — его **исходный код** видно на экране, а **ответ сервера** приходит после нажатия «Выполнить».
 
-По сути это интерактивный справочник: слева - дерево примеров по группам API,
-справа - что именно отправляем в коннектор и что получаем от Сервера ККМ.
+По сути это интерактивный справочник: слева — дерево примеров по группам API, справа — что отправляем в коннектор и что получаем от Сервера ККМ.
 
-![Демо приложение RBSoftSkkm](images/demo-app.png)
+# Требования
 
----
+**JDK 21** и **Maven**.  
+**Сервер ККМ 4** — служба печати (по умолчанию `localhost:4398`).  
+**Библиотека `RBSoftSkkm`** (`ru.rbsoft:RBSoftSkkm`) — в демо подключена актуальная версия, установленная в локальный репозиторий Maven.
 
-## Содержание
+# Настройка среды
 
-- [Возможности](#возможности)
-- [Требования](#требования)
-- [Запуск](#запуск)
-- [Настройка подключения](#настройка-подключения)
-- [Как устроены примеры](#как-устроены-примеры)
-- [Добавить свой пример](#добавить-свой-пример)
-- [Стек](#стек)
-- [Лицензия](#лицензия)
+Ниже — минимальная подготовка Сервера ККМ и кассы, чтобы демо могло печатать чеки.
 
----
+## 1. Сервер ККМ
 
-## Возможности
+Установите и запустите **Сервер ККМ 4**.  
+Откройте админ-панель в браузере: `http://localhost:8866`  
+(или `http://127.0.0.1:8866`).  
+Войдите учётной записью по умолчанию: **Admin** / **Admin**.  
+Пароль лучше сразу сменить в разделе «Пользователи».
 
-- **Все группы REST API** – примеры разложены по дереву, повторяющему структуру
-  Сервера ККМ: авторизация, администрирование (ККТ, служба), кассовые смены, отчёты,
-  печать чеков, коррекции (ФФД 1.2 и 1.0.5), возвраты, наличные, нефискальные чеки
-  (слипы, картинки, рекламные), маркировка, фискализация, очередь, шаблоны, операции.
-- **Код запроса** – в панели «Запрос» показан реальный Java-код примера: как
-  заполняются поля `SkkmConnector` и какой метод вызывается (с подсветкой синтаксиса).
-- **Ответ сервера** – в панели «Ответ» выводится результат вызова (JSON/поля).
-- **Живой сервер** – примеры реально обращаются к Серверу ККМ по указанному адресу.
+![Форма входа в веб-консоль](Assets/docs/login.png)
 
----
+## 2. Добавление кассы (ККТ)
 
-## Требования
+1. В панели Сервера ККМ откройте раздел **ККМ**, затем **Добавить ККМ**.
 
-- **JDK 21** и **Maven 3.9+**.
-- **Запущенный Сервер ККМ** – адрес и порт службы печати (по умолчанию
-  `localhost:4398`); для примеров подойдёт эмулятор ККТ.
-- **Библиотека `RBSoftSkkm`** – демо берёт её из локального репозитория Maven
-  (см. [Запуск](#запуск)).
+![Кнопка «Добавить ККМ»](Assets/docs/add_kkm_main.png)
 
----
+2. Задайте **имя устройства** — то же имя потом укажите в демо (поле «Имя ККТ»), например `Emu` или `Emulator`.
+3. Выберите **тип драйвера**. Для проверки без железа удобен **Эмулятор ККМ**.
 
-## Запуск
+![Карточка добавления ККМ](Assets/docs/add_kkm_drivers.png)
 
-Приложение ссылается на артефакт `ru.rbsoft:RBSoftSkkm` **1.0.0** и ищет его в
-локальном репозитории Maven (`~/.m2/repository`):
+4. Укажите подключение (COM или TCP) и пароль устройства, если драйвер его требует.
+5. После сохранения включите переключатель **«Использовать»**. Если связь с реальной кассой не устанавливается, устройство не включится — проверьте COM-порт или IP и драйвер производителя (Атол, Штрих и т.д.).
 
-```xml
-<dependency>
-    <groupId>ru.rbsoft</groupId>
-    <artifactId>RBSoftSkkm</artifactId>
-    <version>1.0.0</version>
-</dependency>
-```
+![Включение ККМ](Assets/docs/add_kkm_enable.png)
 
-1. Установите коннектор в локальный репозиторий (если его там ещё нет):
+Для примеров маркировки откройте ККМ, вкладку «Маркировка», и в разделе «ТС ПИоТ» укажите адрес и порт.
+
+![Подключение ТС ПИоТ в ККМ](Assets/docs/marking_kkm_tspiot.png)
+
+Затем в панели «Настройка драйвера» включите работу с ТС ПИоТ и сохраните изменения.  
+**Атол** — в поле «GRPC порт» укажите порт для подключения ТС ПИоТ к драйверу (по умолчанию `4041`).
+
+![ТС ПИоТ для драйвера Атол](Assets/docs/marking_kkm_tspiot_atol.png)
+
+**Пос-Центр** — установите флажок «Работа с ТС ПИоТ».
+
+![ТС ПИоТ для драйвера Пос-Центр](Assets/docs/marking_kkm_tspiot_pos.png)
+
+Драйверы для работы с ТС ПИоТ необходимо получать из личного кабинета ЕСП.
+
+# Установка
+
+Для начала работы нужен проект демо и библиотека `RBSoftSkkm` (см. `dependency` в `pom.xml`, версия например `1.34.42`). Библиотеку один раз устанавливаем в локальный репозиторий Maven из её проекта:
 
 ```powershell
-cd C:\Users\user\Documents\Connector\SKKMConnectorJava
-mvn clean install
+cd SKKMConnectorJava
+mvn install
 ```
 
-Подробности – в [README коннектора](READMEShortJava.md).
-2. Соберите и запустите демо:
+Затем запускаем демо:
 
 ```powershell
 cd Demo-SKKMConnectorJava
-mvn clean package
-java -jar target/RBSoftSkkm-Demo-1.0.0-jar-with-dependencies.jar
+mvn compile exec:java
 ```
 
-Либо откройте папку демо в IntelliJ IDEA и запустите класс `rbsoftskkm.Program`.
+Либо откройте проект в IntelliJ IDEA и запустите класс `rbsoftskkm.Program`. Готовый jar со всеми зависимостями собирает `mvn package` (`target/RBSoftSkkm-Demo-<версия>-jar-with-dependencies.jar`).  
+Сервер ККМ должен быть запущен, касса добавлена и доступна.
 
-3. Запустите Сервер ККМ, чтобы можно было к чему обращаться.
+# "Подключение"
 
----
+![Панель подключения](Assets/docs/demo_leftPanel.png)
 
-## Настройка подключения
+- Address (обяз.) — адрес сервера ККМ, можно писать с указанием порта через двоеточие (`localhost:4398`).
+- Token (не обяз.) — токен для авторизации пользователя (`api_key`). Не используется при включённом «Анонимный доступ» в настройках пользователей Сервера ККМ.
+- DeviceName (обяз.) — имя ККМ.
 
-В левой панели задаётся подключение – те же поля, что у `SkkmConnector`.
-Значения по умолчанию (подсказки в полях):
+В выпадающем списке DeviceName показываются ККМ, доступные на сервере:
 
-![Панель подключения](images/connection-panel.png)
+![Список ККТ](Assets/docs/demo_connection.png)
 
-| Поле          | Пример           | Поле коннектора                         |
-| ------------- | ---------------- | --------------------------------------- |
-| Хост          | `localhost`      | `Host`                                  |
-| Порт          | `4398`           | `Port`                                  |
-| Токен         | `api_key`        | `Token`                                 |
-| Устройство    | `Emu`            | `DeviceName`                            |
-| Кассир        | `Иванов А.И.`    | `Cashier.Name`                          |
-| ИНН кассира   | `500100732259`   | `Cashier.Vatin`                         |
-| Id документа  | -                | `DocumentId`                            |
-| Период с / по | последние 7 дней | `ShiftsFrom` / `ShiftsTo` (для списков) |
+Кнопка «!» в блоке «О программе» открывает справку в PDF.
 
-Токен нужен, только если на сервере выключен анонимный доступ. `Ping` работает
-и без него.
+# "Методы"
 
----
+![Окно метода](Assets/docs/demo_fullscreen.png)
 
-## Как устроены примеры
+Для каждого метода отображаются свои поля для заполнения. Например, для печати чека:
 
-Все примеры лежат в пакете `rbsoftskkm.examples` и попадают в сборку вместе с
-исходниками, чтобы приложение могло показать их код в панели «Запрос». Путь в дереве
-задаётся константой `GroupPath`, а не расположением файла: имя каталога в Java обязано
-совпадать с именем пакета, поэтому папок с русскими названиями здесь нет.
+- CashierName — ФИО кассира.
+- CashierVatin (не обяз.) — ИНН кассира.
 
-При старте `ExampleHost` сканирует пакет `rbsoftskkm.examples`: находит все
-классы-наследники `Sample` и сам собирает дерево – новый класс подхватывается без
-регистрации где-либо ещё.
+Справа сверху — статус выполнения и кнопка **«Выполнить»**. Рядом **«Отменить»** прерывает выполняющийся запрос. После «Выполнить» запрос уходит на Сервер ККМ.
 
-Каждый пример - класс-наследник `Sample` с константами пути/названия и одним
-публичным методом, возвращающим `SkkmConnector` (префикс имени задаёт HTTP-метку
-в дереве: `Get…` – GET, `Put…` – PUT, `Delete…` – DELETE, иначе POST):
+Под наименованием метода — поле с Java-кодом, который выполнится. Кнопка копирования в правом верхнем углу копирует код в буфер.
 
-```java
-package rbsoftskkm.examples;
+Справа — вывод примера: переменные, которые изменились после успешного запроса:
 
-import rbsoftskkm.core.SkkmConnector;
-import rbsoftskkm.dto.*;
-import rbsoftskkm.dto.enums.*;
-import rbsoftskkm.dto.positions.*;
+- DocId — идентификатор документа
+- ShiftNumber — номер смены
+- CheckNumber — номер чека
+- FiscalDatetime — дата и время документа по часам ФН
+- FiscalSign — фискальный признак документа
 
-import java.math.BigDecimal;
+![Успешная печать чека](Assets/docs/demo_example.png)
 
-public class CheckSample01 extends Sample {
-
-    public static final String GroupPath = "Работа с ККМ|Печать чеков|Примеры чеков";
-    public static final String Title = "Продажа (базовый чек)";
-
-    public SkkmConnector PostCheckSample01() {
-        kkm.DeviceName = deviceName;
-
-        Cashier cashier = new Cashier();
-        cashier.Name = cashierName;
-        cashier.Vatin = cashierVatin;
-        kkm.Cashier = cashier;
-
-        kkm.NewRequest();
-        kkm.PaymentType = CheckType.Sale;
-        kkm.TaxVariant = TaxSystem.ЕНВД;
-
-        FiscalLine fiscalLine = new FiscalLine();
-        fiscalLine.Name = "Бутылка с водой 1л.";
-        fiscalLine.Quantity = BigDecimal.ONE;
-        fiscalLine.Price = new BigDecimal("30");
-        fiscalLine.Sum = new BigDecimal("30");
-        fiscalLine.Tax = "20";
-        fiscalLine.SignMethodCalculation = SignMethodCalculation.FullPayment;
-        fiscalLine.SignCalculationObject = SignCalculationObject.Goods;
-        fiscalLine.MeasureOfQuantity = MeasureOfQuantity.Piece;
-        kkm.Positions.add(fiscalLine);
-
-        Payments payments = new Payments();
-        payments.Cash = new BigDecimal("30");
-        kkm.Payments = payments;
-
-        kkm.PrintCheck();
-        if (!kkm.Ok) {
-            throw new IllegalStateException(kkm.ErrorDescription);
-        }
-
-        return kkm;
-    }
-}
-```
-
-- **`GroupPath`** – путь в дереве слева (разделитель `|`).
-- **`Title`** – название примера в дереве.
-- **Метод** – заполняет поля `SkkmConnector` (`kkm`) и вызывает метод коннектора;
-  хост, порт, токен, касса и кассир подставляются из панели настроек через поля
-  базового `Sample` (`deviceName`, `cashierName`, `cashierVatin`, `documentId`,
-  `fromDate` / `toDate`).
-
-Текст файла примера отображается в панели «Запрос»; результат вызова – в панели
-«Ответ».
-
----
+Для методов с отчётами (`CloseShift`, `GetTotals`, `GetOverall` и т.п.) в ответе дополнительно выводится таблица счётчиков `Counter`.
 
 ## Добавить свой пример
 
-**В существующую группу** – создайте `.java`-файл в пакете `rbsoftskkm.examples`
-(например, `MyXReport.java`) и добавьте класс с нужным `GroupPath`:
+**В существующую группу** — создайте класс в папке группы (`src/main/java/rbsoftskkm/examples/<группа>/`),
+унаследуйте его от `Sample` и задайте константы `GroupPath`, `Title`, `SortOrder` и один публичный метод
+без параметров, который возвращает `SkkmConnector`:
 
 ```java
 package rbsoftskkm.examples;
 
 import rbsoftskkm.core.SkkmConnector;
-import rbsoftskkm.dto.Cashier;
 
-public class MyXReport extends Sample {
-
-    // Путь в дереве слева (разделитель |)
-    public static final String GroupPath = "Работа с ККМ|Кассовые смены";
-    // Название листа в дереве
-    public static final String Title = "Мой X-отчёт";
-    // Необязательно: порядок среди соседей (меньше – выше)
+public class MyPing extends Sample {
+    public static final String GroupPath = "Служебные";
+    public static final String Title = "Мой пример";
     public static final int SortOrder = 10;
 
-    // Префикс метода: Get… / Put… / Delete… / иначе POST
-    public SkkmConnector PostMyXReport() {
-        kkm.DeviceName = deviceName;
+    public SkkmConnector GetMyPing() {
+        if (connector.Ping().join())
+            System.out.println("Версия Сервера ККМ: " + connector.ServerVersion);
+        else
+            System.out.println("Код ошибки: " + connector.ErrorCode + " " + connector.ErrorDescription);
 
-        Cashier cashier = new Cashier();
-        cashier.Name = cashierName;
-        cashier.Vatin = cashierVatin;
-        kkm.Cashier = cashier;
-
-        kkm.ReportX();
-        if (!kkm.Ok) {
-            throw new IllegalStateException(kkm.ErrorDescription);
-        }
-
-        return kkm;
+        return connector;
     }
 }
 ```
 
-**Новая группа** – задаётся той же константой `GroupPath`, новый узел появится в дереве
-сам. Порядок корневых узлов и известных групп можно подправить в `ui/ExampleHost.java`
-(`RootOrder`, `KnownOrder`).
+**Новая группа** — создайте новую папку в `src/main/java/rbsoftskkm/examples/` и укажите в примере новый
+`GroupPath` (путь через `|`, если нужна вложенность — см. `FolderOrder` в `ui/Examples.java`
+для порядка отображения). Класс подхватится сам, без правок в других местах.
 
-Если примеру нужен Id документа из панели подключения, добавьте константу
-`public static final boolean NeedDocumentId = true;` – приложение проверит поле
-перед запуском.
-
-После сохранения файла:
-
-1. Пересоберите проект (`mvn package` или Build в IDE).
-2. Пример появится в дереве сам – отдельная регистрация не нужна.
-3. В панели «Запрос» будет виден исходный код этого файла, в «Ответ» – результат вызова.
-
-Полное описание методов, полей и типов – в [API.md](API.md) и
-[README коннектора](READMEShortJava.md).
-
----
+Полное описание всех методов, полей и типов — в
+[документации API коннектора](https://github.com/kaw3var/SKKMConnectorJava/blob/main/Методы.md).
 
 ## Стек
 
-- **Swing** (входит в JDK) – интерфейс.
-- **FlatLaf 3.5.4** – тема оформления.
-- **RBSoftSkkm 1.0.0** – сам коннектор, подключён из локального репозитория Maven.
-- **JDK 21**.
+- **Java 21** — язык и среда выполнения.
+- **Swing** — интерфейс настольного приложения (дерево / запрос / ответ, перетаскиваемые панели).
+- **FlatLaf 3.5** — тёмная тема оформления.
+- **RBSoftSkkm** — сам коннектор, подключён из локального репозитория Maven (`mvn install` в проекте коннектора).
+- **Maven** — сборка и запуск (`mvn compile exec:java`, `mvn package`).
 
 ## Лицензия
 
-Распространяется свободно по лицензии **MIT**.
+Распространяется свободно по лицензии **MIT** — см.
+[README коннектора](https://github.com/kaw3var/SKKMConnectorJava/blob/main/README.md).
 
 **Разработчик:** Жамбалов Батор / RBSoft · [rbsoft.ru](https://rbsoft.ru) ·
 [online@rbsoft.ru](mailto:online@rbsoft.ru)

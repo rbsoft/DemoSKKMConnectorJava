@@ -2,13 +2,16 @@ package rbsoftskkm;
 
 import javax.swing.SwingUtilities;
 
-/**
- * Точка входа.
- */
 public final class Program {
+    private Program() {
+    }
 
+    // Точка входа. Swing сам выбирает бэкенд под ОС (Windows/Linux/macOS).
     public static void main(String[] args) {
-        App.setupTheme();
-        SwingUtilities.invokeLater(() -> new MainWindow().setVisible(true));
+        SwingUtilities.invokeLater(() -> {
+            var app = new App();
+            app.Initialize();
+            app.OnFrameworkInitializationCompleted();
+        });
     }
 }

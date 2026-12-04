@@ -6,10 +6,25 @@
 
     <groupId>ru.rbsoft</groupId>
     <artifactId>RBSoftSkkm-Demo</artifactId>
-    <version>1.0.0</version>
+    <version>1.34.42</version>
     <packaging>jar</packaging>
-    <name>RBSoftSkkmDemo</name>
-    <description>Демо приложение коннектора RBSoftSkkm для Сервера ККМ 4.0</description>
+    <name>Демо SkkmConnector</name>
+    <description>Демо приложение SkkmConnector</description>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Жамбалов Батор</name>
+            <email>online@rbsoft.ru</email>
+            <organization>RBSoft</organization>
+            <organizationUrl>https://rbsoft.ru</organizationUrl>
+        </developer>
+    </developers>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -25,11 +40,31 @@
         <dependency>
             <groupId>ru.rbsoft</groupId>
             <artifactId>RBSoftSkkm</artifactId>
-            <version>1.0.0</version>
+            <version>1.34.42</version>
         </dependency>
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- Иконка и справка (PDF); картинки README в jar не нужны -->
+            <resource>
+                <directory>Assets</directory>
+                <targetPath>Assets</targetPath>
+                <excludes>
+                    <exclude>docs/**</exclude>
+                </excludes>
+            </resource>
+            <!-- Исходники примеров кладём в jar: демо показывает их код на экране -->
+            <resource>
+                <directory>src/main/java</directory>
+                <includes>
+                    <include>rbsoftskkm/examples/**/*.java</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -52,6 +87,14 @@
                         <goals><goal>single</goal></goals>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>rbsoftskkm.Program</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>
